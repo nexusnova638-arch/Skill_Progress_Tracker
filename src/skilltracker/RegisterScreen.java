@@ -7,6 +7,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.*;
+import java.sql.SQLException;
 
 public class RegisterScreen {
 
@@ -69,28 +70,27 @@ public class RegisterScreen {
             String pass     = passField.getText();
             String confirm  = confirmField.getText();
 
-            // Validation
             if (username.isEmpty() || email.isEmpty() ||
-                pass.isEmpty()     || confirm.isEmpty()) {
+                pass.isEmpty() || confirm.isEmpty()) {
                 setStatus(statusLabel, "Please fill in all fields.", RED);
                 return;
             }
             if (!pass.equals(confirm)) {
-                setStatus(statusLabel, "✘  Passwords do not match.", RED);
+                setStatus(statusLabel, "Passwords do not match.", RED);
                 return;
             }
 
             try {
-                User user = new User(1, username, email);
+                User user = new User(0, username, email);
                 user.setPassword(pass);
+                String hash = Integer.toHexString(pass.hashCode());
 
-                // Store as the registered user in App
-                // TODO: replace with DB INSERT when SQL is connected
+                // Save to database
+                DBHelper.registerUser(user, hash);
+
                 App.registeredUser = user;
+                setStatus(statusLabel, "Account created! Redirecting...", GREEN);
 
-                setStatus(statusLabel, "✔  Account created! Redirecting...", GREEN);
-
-                // Short pause feel — then go to login
                 new Thread(() -> {
                     try { Thread.sleep(1000); } catch (InterruptedException ex) {}
                     javafx.application.Platform.runLater(() ->
@@ -98,6 +98,8 @@ public class RegisterScreen {
                     );
                 }).start();
 
+            } catch (SQLException ex) {
+                setStatus(statusLabel, "Database error: " + ex.getMessage(), RED);
             } catch (IllegalArgumentException ex) {
                 setStatus(statusLabel, ex.getMessage(), RED);
             }

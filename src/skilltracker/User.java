@@ -3,7 +3,9 @@ package skilltracker;
 import java.time.LocalDate;
 
 public class User extends BaseEntity implements Reportable {
-
+	public void setId(int id) {
+	    this.id = id;
+	}
     // private = only THIS class can touch these directly
     private String name;
     private String email;

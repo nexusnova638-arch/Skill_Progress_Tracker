@@ -1,15 +1,22 @@
 package skilltracker;
 
+import java.sql.SQLException;
+import java.util.List;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.Separator;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.*;
-
-import java.time.format.FormatStyle;
-import java.util.List;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 public class SkillScreen {
 
@@ -85,10 +92,14 @@ public class SkillScreen {
                 return;
             }
             try {
-                Skill s = new Skill(nextSkillId++, sn, sd.isEmpty() ? "-" : sd);
+                Skill s = new Skill(0, sn, sd.isEmpty() ? "-" : sd);
                 App.skillManager.addSkill(s);
+
+                // Save to database
+                DBHelper.saveSkill(s, App.loggedInUser.getId());
+
                 skillNameF.clear(); skillDescF.clear();
-                setStatus(skillStatus, "✔  Skill added!", GREEN);
+                setStatus(skillStatus, "Skill added!", GREEN);
                 refreshSkillList();
             } catch (Exception ex) {
                 setStatus(skillStatus, ex.getMessage(), RED);
@@ -151,11 +162,20 @@ public class SkillScreen {
                 setStatus(topicStatus, "Topic name is required.", RED);
                 return;
             }
-            selectedSkill.addTopic(new Topic(nextTopicId++, tn));
-            topicNameF.clear();
-            setStatus(topicStatus, "✔  Topic added!", GREEN);
-            refreshTopicList();
-            refreshSkillList(); // update % shown on skill button
+            try {
+                Topic t = new Topic(0, tn);
+                selectedSkill.addTopic(t);
+
+                // Save to database
+                DBHelper.saveTopic(t, selectedSkill.getId());
+
+                topicNameF.clear();
+                setStatus(topicStatus, "Topic added!", GREEN);
+                refreshTopicList();
+                refreshSkillList();
+            } catch (Exception ex) {
+                setStatus(topicStatus, ex.getMessage(), RED);
+            }
         });
 
         VBox rightPanel = new VBox(12,
@@ -251,6 +271,14 @@ public class SkillScreen {
             cb.setStyle("-fx-text-fill: " + TEXT + ";");
             cb.setOnAction(e -> {
                 t.setComplete(cb.isSelected());
+
+                // Update in database
+                try {
+                    DBHelper.updateTopic(t);
+                } catch (SQLException ex) {
+                    System.out.println("Topic update error: " + ex.getMessage());
+                }
+
                 refreshTopicList();
                 refreshSkillList();
             });

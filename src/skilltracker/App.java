@@ -12,7 +12,7 @@ public class App extends Application {
     public static SkillManager    skillManager    = new SkillManager();
     public static SessionManager  sessionManager  = new SessionManager();
     
-    public static User registeredUser = null;   // ← add this
+    public static User registeredUser = null;   
     public static User loggedInUser   = null;
 
     @Override
@@ -25,7 +25,7 @@ public class App extends Application {
         SceneManager.switchScene(login.getScene());
     }
 
-    public static void main(String[] args) {
-        launch(args); // this starts the JavaFX engine
-    }
+    public static void main(String[] args) {  //main() is where java starts
+        launch(args); // this starts the JavaFX engine and then calls start()
+    }			
 }

@@ -9,22 +9,29 @@ public class DatabaseConnection {
     private static DatabaseConnection instance = null;
     private Connection connection;
 
+    
     private static final String URL  = "jdbc:mysql://localhost:3306/skill_tracker";
     private static final String USER = "root";
-    private static final String PASS = "password";
+    private static final String PASS = "Yash1!";  
 
-    // Private constructor — nobody outside can call new DatabaseConnection()
     private DatabaseConnection() {
         try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
             connection = DriverManager.getConnection(URL, USER, PASS);
+            System.out.println("Database connected successfully.");
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException("JDBC Driver not found: " + e.getMessage());
         } catch (SQLException e) {
             throw new RuntimeException("DB connection failed: " + e.getMessage());
         }
     }
 
-
     public static synchronized DatabaseConnection getInstance() {
-        if (instance == null) {
+        try {
+            if (instance == null || instance.getConnection().isClosed()) {
+                instance = new DatabaseConnection();
+            }
+        } catch (SQLException e) {
             instance = new DatabaseConnection();
         }
         return instance;

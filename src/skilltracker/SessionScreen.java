@@ -94,16 +94,18 @@ public class SessionScreen {
             try {
                 int duration = Integer.parseInt(dur);
                 int skillId  = Integer.parseInt(sel.split(" — ")[0]);
-                App.sessionManager.recordSession(
-                    new Session(nextSessionId++, skillId, duration)
-                );
-                setStatus(statusLabel,
-                    "✔  Session logged — " + duration + " mins!", GREEN);
+                Session s = new Session(nextSessionId++, skillId, duration);
+                App.sessionManager.recordSession(s);
+
+                // Save to database
+                DBHelper.saveSession(s, App.loggedInUser.getId());
+
+                setStatus(statusLabel, "Session logged — " + duration + " mins!", GREEN);
                 durField.clear();
                 skillPicker.setValue(null);
             } catch (NumberFormatException ex) {
                 setStatus(statusLabel, "Duration must be a whole number.", RED);
-            } catch (IllegalArgumentException ex) {
+            } catch (Exception ex) {
                 setStatus(statusLabel, ex.getMessage(), RED);
             }
         });

@@ -1,12 +1,21 @@
 package skilltracker;
 
+import java.sql.SQLException;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputControl;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.*;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontPosture;
+import javafx.scene.text.FontWeight;
 
 public class LoginScreen {
 
@@ -68,18 +77,28 @@ public class LoginScreen {
                 return;
             }
 
-            // Check against registered user stored in App
-            if (App.registeredUser == null) {
-                setStatus(statusLabel, "No account found. Please register first.", RED);
-                return;
-            }
+            try {
+                String hash = Integer.toHexString(pass.hashCode());
 
-            if (App.registeredUser.getName().equals(username) &&
-                App.registeredUser.checkPassword(pass)) {
-                App.loggedInUser = App.registeredUser;
-                SceneManager.switchScene(new DashboardScreen().getScene());
-            } else {
-                setStatus(statusLabel, "✘  Incorrect username or password.", RED);
+                // Check against database
+                User user = DBHelper.loginUser(username, hash);
+
+                if (user != null) {
+                    App.loggedInUser = user;
+
+                    // Load this user's skills and sessions from DB
+                    App.skillManager  = new SkillManager();
+                    App.sessionManager = new SessionManager();
+                    DBHelper.loadSkills(user.getId());
+                    DBHelper.loadSessions(user.getId());
+
+                    SceneManager.switchScene(new DashboardScreen().getScene());
+                } else {
+                    setStatus(statusLabel, "Incorrect username or password.", RED);
+                }
+
+            } catch (SQLException ex) {
+                setStatus(statusLabel, "Database error: " + ex.getMessage(), RED);
             }
         });
 
