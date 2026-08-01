@@ -1,21 +1,21 @@
-# 📊 Skill Progress Tracker
+#  Skill Progress Tracker
 A desktop application built with **Java**, **JavaFX**, and **MySQL** that helps self-learners track their skills, topics, and study sessions in a structured and measurable way.
 
 ---
 
-## ✨ Features
+## Features
 
-- 🔐 **User Registration and Login** — secure credential storage with password hashing
-- 📚 **Skill Management** — add skills with names and descriptions
-- ✅ **Topic Tracking** — add topics to skills and mark them complete or incomplete
-- 📈 **Live Progress** — progress percentage updates instantly as topics are ticked
-- ⏱️ **Session Logging** — log study sessions with skill and duration
-- 📊 **Dashboard** — view overall progress, stat cards, and weekly consistency score
-- 💾 **MySQL Persistence** — all data saved to a MySQL database via JDBC
+-  **User Registration and Login** — secure credential storage with password hashing
+-  **Skill Management** — add skills with names and descriptions
+-  **Topic Tracking** — add topics to skills and mark them complete or incomplete
+-  **Live Progress** — progress percentage updates instantly as topics are ticked
+-  **Session Logging** — log study sessions with skill and duration
+-  **Dashboard** — view overall progress, stat cards, and weekly consistency score
+-  **MySQL Persistence** — all data saved to a MySQL database via JDBC
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 | Java | JDK 25 | Core programming language |
 | JavaFX | SDK 21 LTS | Graphical User Interface |
@@ -25,7 +25,7 @@ A desktop application built with **Java**, **JavaFX**, and **MySQL** that helps 
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 This project follows the **MVC (Model-View-Controller)** pattern:
 
@@ -89,7 +89,7 @@ Skill_Progress_Tracker/
 
 ---
 
-## 🚀 How to Use
+## How to Use
 
 1. Launch the app — Login screen appears
 2. Click **Register** to create a new account
@@ -101,7 +101,7 @@ Skill_Progress_Tracker/
 
 ---
 
-## 🔮 Future Enhancements
+## Future Enhancements
 - [ ] Connect full MySQL persistence for all users
 - [ ] Add JavaFX charts for visual analytics
 - [ ] Edit and delete skills and topics
